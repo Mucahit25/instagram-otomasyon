@@ -189,7 +189,7 @@ class Tur:
 
         sonuc = self.aciklama_fn(hazir, proje.bilgi, self.kayit.onceki_aciklamalar(
             int(self.ayar["aciklama"].get("onceki_aciklama_sayisi", 10))),
-            self.kayit.gecmis_etiketler(), self.ayar)
+            self.kayit.gecmis_etiketler(), self.ayar, zaman=zaman)
 
         if self.deneme:
             self.bildirici.gonder(

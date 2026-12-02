@@ -41,6 +41,9 @@ _EMOJI = re.compile(
 )
 
 
+SAPKASIZ = str.maketrans("âîûÂÎÛ", "aiuAIU")  # kullanıcı şapkalı harf istemiyor
+
+
 class AciklamaHatasi(Exception):
     """Açıklama üretilemedi veya kurallara uymadı."""
 
@@ -65,36 +68,98 @@ def _kucuk_kopya_b64(yol: Path, kenar: int = 1024) -> str:
     return base64.standard_b64encode(tampon.getvalue()).decode("ascii")
 
 
-def _sistem_metni(ayar: dict, hesap: dict) -> str:
+# 2026-12-02 Hormozi düzeni (kullanıcı: "Instagram için de LinkedIn gibi kısa düzene çevir").
+# Her paylaşım gününün ayrı bir türü var (config: aciklama.gun_turleri). Metin okuyanın işini
+# anlatır; render kanıttır.
+GUNLER = ["pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi", "pazar"]
+
+TURLER = {
+    "ders": {
+        "ad": "DERS",
+        "tarif": (
+            "Fuara katılacak firmaya standıyla ilgili TEK pratik ipucu ver.\n"
+            "Konu örnekleri: koridordan geçen biri 3 saniyede neyi okumalı, logo hangi yükseklikte\n"
+            "durmalı, toplantı alanı nereye konur, ışık nasıl dikkat çeker, tasarımcıya hangi bilgi\n"
+            "verilirse iş hızlanır. Render bu ipucunun örneğidir, tarif edilmez.\n"
+            "Yapı: kanca (ipucu ya da sık yapılan hata) / 2-3 kısa satır: neden ve renderdan tek kanıt /\n"
+            "son satır: uygulanacak tek cümle. Çağrı yazma."),
+    },
+    "karar": {
+        "ad": "TEK KARAR",
+        "tarif": (
+            "Renderdaki TEK tasarım kararını seç ve yalnız onu anlat: neyi neden yaptık ve bu kararın\n"
+            "standın sahibine ya da ziyaretçiye kazandırdığı şey. Malzeme listesi, mobilya sayımı,\n"
+            "alanları tek tek gezmek yasak. Yapı: kanca / 2-3 kısa satır. Çağrı yazma."),
+    },
+    "teklif": {
+        "ad": "TEKLİF",
+        "tarif": (
+            "Haftanın tek açık teklifi. Kanca fuara katılacak firmanın derdi olsun (fuar yaklaşıyor,\n"
+            "stand hala belirsiz; standı görmeden karar vermek zor). Sonra teklif tek cümlede: fuar adını,\n"
+            "tarihini ve stand ölçüsünü DM'den yazın, standınızın 3D tasarımını 2-3 gün içinde\n"
+            "hazırlayalım, 3 revize dahil. İstersen standı tanıtan 3D animasyon videosunu da an.\n"
+            "Render 'bunun gibi' kanıtıdır. Son satır kolay bir çağrı: DM'den yazmaya ya da yoruma\n"
+            "'stand' yazmaya davet. DM'yi metinde yalnız bir kez an.\n"
+            "Her hafta farklı cümle kur, önceki tekliflerin cümlelerini kopyalama."),
+    },
+}
+
+
+def gun_turu(zaman, tum_ayar: dict) -> str:
+    """Paylaşım gününe göre metin türü (bilinmiyorsa 'karar')."""
+    if zaman is None:
+        return "karar"
+    from zoneinfo import ZoneInfo
+    dilim = tum_ayar.get("paylasim", {}).get("saat_dilimi", "Europe/Istanbul")
+    gun = GUNLER[zaman.astimezone(ZoneInfo(dilim)).weekday()]
+    tur = tum_ayar["aciklama"].get("gun_turleri", {}).get(gun, "karar")
+    return tur if tur in TURLER else "karar"
+
+
+def _sistem_metni(ayar: dict, hesap: dict, tur: str = "karar") -> str:
     yasakli = ", ".join(ayar["yasakli_ifadeler"])
     marka = hesap.get("marka_adi") or ""
     marka_kurali = (f"Marka adı: {marka}." if marka
                     else "Açıklamada hiçbir marka veya tasarımcı adı kullanma.")
-    return f"""Sen iki kişilik bir fuar standı tasarım ekibinin Instagram hesabı için açıklama yazıyorsun.
+    t = TURLER[tur]
+    return f"""Sen iki kişilik bir fuar standı tasarım ekibinin Instagram gönderi metnini yazıyorsun.
+Hizmet: {hesap['hizmet']}.
 
-Hizmet: {hesap['hizmet']}. Açıklama tasarımı öne çıkarır.
-Üretim, montaj ve kurulum konusuna hiç girme: ne yaptığımızı ne de yapmadığımızı söyle.
-"Sadece tasarım yapıyoruz" gibi sınır çizen ya da "anahtar teslim" gibi vaat eden cümle kurma.
-{marka_kurali}
-Hedef kitle: fuara katılacak firmalar ve stand tasarımcısı arayanlar.
+Okuyan kişi: fuara katılacak firmanın sahibi ya da pazarlama sorumlusu.
+Onun derdi: fuarda fark edilmek, standa doğru ziyaretçiyi çekmek, standı görmeden karar vermemek,
+fuar yaklaşırken zaman kaybetmemek.
 
-Dil: Türkçe, "biz" diliyle (ekip iki kişi; "tasarladık", "kurguladık" gibi).
-Ton: {ayar['ton']}. Abartısız, kendinden emin, sade.
+ALTIN KURAL: Metin bizi değil, okuyanın işini anlatır. Render kanıttır, konu değildir.
+Renderı baştan sona tarif etme. Kısa olan kazanır.
 
-Açıklama yapısı:
-1. Güçlü, kısa bir açılış cümlesi.
-2. 1-2 cümle tasarım detayı: malzeme, alan, öne çıkan unsur. Bilgi notu varsa fuar, şehir, m² kullanılabilir.
-3. Son cümle tam olarak şu çağrı olsun: "{ayar['cagri']}"
+BUGÜNÜN TÜRÜ: {t['ad']}
+{t['tarif']}
 
-Kurallar:
-- Açıklama en fazla {ayar['max_karakter']} karakter (etiketler hariç).
-- En fazla {ayar.get('emoji_max', 2)} emoji.
-- Açıklamanın içine hashtag (#) yazma; etiketler ayrı alanda.
-- Şu ifadeleri hiçbir biçimde kullanma: {yasakli}.
-- Bilgi notunda yazmayan firma, fuar, şehir, m², ödül bilgisi uydurma. Not yoksa sadece görselde gördüğünü anlat.
-- Renderdaki firma logosunu/adını, bilgi notunda yoksa yazma.
+Biçim (zorunlu):
+- İlk satır kanca: tek cümle, en fazla {ayar.get('ilk_satir_max', 80)} karakter. Okuyanın derdi ya da
+  keskin bir tespit. "Bu projede", "Bu tasarımda", "Yeni projemiz" ile başlama.
+- Kancadan sonra boş satır. Sonra kısa satırlar: her satır tek fikir, en fazla 2 kısa cümle,
+  aralarında boş satır.
+- Metin en az {ayar.get('min_karakter', 0)}, en fazla {ayar['max_karakter']} karakter (etiketler hariç).
+- Emoji en fazla {ayar.get('emoji_max', 0)}. Madde işareti yok. Açıklamanın içine hashtag (#) yazma.
+- Dil: Türkçe, "biz" diliyle (ekip iki kişi). Ton: {ayar['ton']}.
+  Reklam dili, büyük harfle bağırma, klişe yok.
+
+İçerik sınırları:
+- Üretim, montaj ve kurulum konusuna hiç girme: ne yaptığımızı ne de yapmadığımızı söyle.
+  "Sadece tasarım yapıyoruz" gibi sınır çizen ya da "anahtar teslim" gibi vaat eden cümle kurma.
+- Fiyat, ödeme ve garanti yazma.
+- {marka_kurali}
+- Bilgi notunda yazmayan firma, fuar, şehir, m², süre, müşteri tepkisi ya da rakam uydurma.
+  Not yoksa yalnız görselde görüneni kullan. Renderdaki firma logosunu/adını notta yoksa yazma.
+- Sektörü yalnız bilgi notunda yazıyorsa ya da renderdan kesin anlaşılıyorsa yaz; emin değilsen
+  sektörden hiç söz etme ve sektör etiketi seçme.
+- Şapkalı harf (â, î, û) kullanma: "hala", "tezgah", "dikkat".
 - Rakip veya marka kötüleme yok.
-- Önceki gönderilerin açılışlarını ve kalıplarını tekrar etme.
+- Şu ifadeleri hiçbir biçimde kullanma: {yasakli}.
+
+Tekrar yasağı: önceki gönderilerin kancalarını, cümle kalıplarını ve konularını tekrarlama.
+Önceki gönderilerin bir kısmı eski düzende, uzun ve emojili: uzunluklarını ve yapılarını örnek alma.
 
 proje_etiketleri: Bu projeye özel 1 veya 2 hashtag. İnsanların gerçekten arattığı etiketler olsun:
 stand tipi (öneriler: {', '.join(ayar.get('proje_etiket_onerileri', []))}; sadece görsele veya
@@ -126,7 +191,13 @@ def kural_hatalari(aciklama: str, ayar: dict) -> list[str]:
     if not aciklama.strip():
         hatalar.append("Açıklama boş.")
     if len(aciklama) > int(ayar["max_karakter"]):
-        hatalar.append(f"Açıklama {len(aciklama)} karakter, sınır {ayar['max_karakter']}.")
+        hatalar.append(f"Açıklama {len(aciklama)} karakter, sınır {ayar['max_karakter']}. Kısalt.")
+    ilk = aciklama.strip().split("\n", 1)[0].strip()
+    ilk_max = int(ayar.get("ilk_satir_max", 0) or 0)
+    if ilk_max and len(ilk) > ilk_max:
+        hatalar.append(f"İlk satır {len(ilk)} karakter, en fazla {ilk_max} olmalı.")
+    if aciklama.strip() and len(aciklama) < int(ayar.get("min_karakter", 0)):
+        hatalar.append(f"Açıklama {len(aciklama)} karakter, en az {ayar['min_karakter']} olmalı.")
     kucuk = tr_kucuk(aciklama)
     for yasak in ayar["yasakli_ifadeler"]:
         if tr_kucuk(yasak) in kucuk:
@@ -250,10 +321,12 @@ def _claude_cagir(istemci, model: str, sistem: str, mesajlar: list) -> dict:
 
 
 def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: list[str],
-                 gecmis_etiketler: list[list[str]], tum_ayar: dict, istemci=None) -> dict:
-    """Döner: {'aciklama': str, 'etiketler': [5 etiket], 'metin': gönderi metni}"""
+                 gecmis_etiketler: list[list[str]], tum_ayar: dict, istemci=None,
+                 zaman=None) -> dict:
+    """Döner: {'aciklama', 'etiketler', 'tur', 'metin'}. zaman: paylaşım zamanı (gün türü için)."""
     ayar = tum_ayar["aciklama"]
-    sistem = _sistem_metni(ayar, tum_ayar["hesap"])
+    tur = gun_turu(zaman, tum_ayar)
+    sistem = _sistem_metni(ayar, tum_ayar["hesap"], tur)
     secili = gorseller[: int(ayar.get("gorsel_sayisi", 4))]
     metin = _kullanici_metni(bilgi, onceki_aciklamalar, ayar, len(gorseller))
     motor = ayar.get("motor", "claude_abonelik")
@@ -306,9 +379,9 @@ def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: l
     except anthropic.APIConnectionError as e:
         raise AciklamaHatasi("Claude'a bağlanılamadı (internet sorunu).") from e
 
-    aciklama = sonuc["aciklama"].strip()
+    aciklama = sonuc["aciklama"].strip().translate(SAPKASIZ)
     etiketler = etiketleri_kur(sonuc.get("proje_etiketleri", []), ayar, gecmis_etiketler)
-    return {"aciklama": aciklama, "etiketler": etiketler,
+    return {"aciklama": aciklama, "etiketler": etiketler, "tur": tur,
             "metin": f"{aciklama}\n\n{' '.join(etiketler)}"}
 
 

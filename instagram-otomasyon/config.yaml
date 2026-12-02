@@ -39,9 +39,13 @@ dosya:
   azami_mb: 50             # bunun üstündeki dosyalar atlanır (GitHub sınırı)
 
 gorsel:
-  genislik: 1080
-  yukseklik: 1350
-  yontem: bulanik_cerceve
+  # 2026-12-02 kullanıcı: "önceki gönderilerim yataydı, dikey ve arası bulanık çirkin".
+  # dogal: render kendi oranıyla (yatay), bulanık çerçeve yok. Eski hali: bulanik_cerceve.
+  yontem: dogal
+  genislik: 1440             # dogal: çıktı genişliği (yükseklik renderın oranından gelir)
+  yukseklik: 1350            # yalnız bulanik_cerceve için
+  oran_en_az: 0.8            # Instagram sınırı: 4:5
+  oran_en_cok: 1.91          # Instagram sınırı: 1.91:1
   jpeg_kalite: 90
   azami_cikti_mb: 8
   bulaniklik_yaricapi: 40
@@ -57,23 +61,29 @@ aciklama:
   motor: claude_abonelik     # claude_abonelik (Claude aboneliği) | api (ayrı ücretli API anahtarı)
   model: claude-sonnet-5-5
   dil: tr
-  ton: "kısa ve premium"
-  max_karakter: 300
+  # 2026-12-02 Hormozi düzeni (kullanıcı: "Instagram için de LinkedIn gibi kısa düzene çevir"):
+  # her paylaşım gününün ayrı türü var (aciklama.py TURLER), kısa metin, emoji ve sabit çağrı yok.
+  ton: "sade, net, kısa cümle"
+  gun_turleri: {pazartesi: ders, carsamba: karar, cuma: teklif}
+  min_karakter: 150
+  max_karakter: 400
+  ilk_satir_max: 80
   gorsel_sayisi: 4           # Claude'a gösterilecek en fazla görsel
   onceki_aciklama_sayisi: 10
-  emoji_max: 2
-  cagri: "Fuar standı projeniz için DM'den yazın."
+  emoji_max: 0
+  cagri: ""                  # sabit çağrı yok; çağrı yalnız Cuma teklifinde, her hafta farklı
   etiket_sayisi: 5
   sabit_etiketler: ["#fuarstandı", "#standtasarımı"]
   # Dönüşümlü genel etiketler: her gönderide kalan yerler buradan sırayla dolar
   etiket_havuzu: ["#fuartasarımı", "#3dstandtasarımı", "#exhibitionstand", "#standdesign",
-                  "#fuarstanttasarımı"]
+                  "#fuarstandıtasarımı"]
   # Projeye özel etiket önerileri: Claude sadece projeye uyuyorsa seçer
   proje_etiket_onerileri: ["#ahşapstand", "#modülerstand", "#maximastand", "#alüminyumstand"]
   # Açıklamada üretim konusu hiç geçmez: ne inkar ("üretim yapmıyoruz", "sadece tasarım")
   # ne vaat ("üretiyoruz", "anahtar teslim").
   yasakli_ifadeler: ["üretim", "üretiyoruz", "montaj", "kurulum", "anahtar teslim", "imalat",
-                     "sadece tasarım", "yalnızca tasarım", "sadece 3d", "yalnızca 3d"]
+                     "sadece tasarım", "yalnızca tasarım", "sadece 3d", "yalnızca 3d",
+                     "ödeme", "garanti", "iade", "göz alıcı", "fark yaratan", "etkileyici", "stant"]
 
 yayinci:
   tur: buffer                # ileride: meta, upload_post

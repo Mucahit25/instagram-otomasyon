@@ -1,7 +1,10 @@
-"""Renderları Instagram'a hazırlar: 4:5 bulanık çerçeve + logo, sRGB JPEG.
+"""Renderları Instagram'a hazırlar: logo + sRGB JPEG. İki yöntem (config: gorsel.yontem):
 
-Render kırpılmaz. Arka plan, aynı renderın büyütülmüş, bulanık ve hafif karartılmış
-hali; ön planda renderın tamamı en-boy oranı korunarak ortalanır.
+dogal (2026-12-02'den beri, kullanıcı: "önceki gönderilerim yataydı, dikey ve bulanık çirkin"):
+  render kendi oranıyla (çoğu yatay) gider, bulanık çerçeve yok. Oran Instagram'ın kabul ettiği
+  aralığın (4:5 ile 1.91:1) dışındaysa ortadan en az kırpmayla aralığa çekilir. Kaydırmalı
+  gönderide bütün görseller ilk görselin oranına getirilir (Instagram hepsini aynı oranda gösterir).
+bulanik_cerceve (eski): 4:5 tuval, arkada renderın bulanık hali, önde renderın tamamı.
 """
 from __future__ import annotations
 
@@ -73,6 +76,16 @@ def _cerceve(render: Image.Image, g: int, y: int, bulaniklik: float, karartma: f
     return arka
 
 
+def _oran_sinirla(oran: float, en_az: float, en_cok: float) -> float:
+    return min(max(oran, en_az), en_cok)
+
+
+def _dogal(render: Image.Image, g: int, oran: float) -> Image.Image:
+    """Renderı verilen orana ortadan kırpar (oran zaten uyuyorsa kırpmaz), genişliği g yapar."""
+    y = max(1, round(g / oran))
+    return ImageOps.fit(render, (g, y), method=Image.Resampling.LANCZOS)
+
+
 def _logo_ekle(tuval: Image.Image, logo_yolu: Path, ayar: dict) -> None:
     with Image.open(logo_yolu) as l:
         logo = ImageOps.exif_transpose(l).convert("RGBA")
@@ -111,11 +124,21 @@ def hazirla(kaynaklar: list[Path], hedef_klasor: Path, gorsel_ayar: dict,
     kalite = int(gorsel_ayar.get("jpeg_kalite", 90))
     azami_mb = float(gorsel_ayar.get("azami_cikti_mb", 8))
     logo_ayar = gorsel_ayar.get("logo", {}) or {}
+    yontem = gorsel_ayar.get("yontem", "bulanik_cerceve")
+    en_az = float(gorsel_ayar.get("oran_en_az", 0.8))     # 4:5 dikey
+    en_cok = float(gorsel_ayar.get("oran_en_cok", 1.91))  # Instagram'ın en geniş yatay oranı
+    ortak_oran = None
 
     hedef_klasor.mkdir(parents=True, exist_ok=True)
     ciktilar = []
     for sira, kaynak in enumerate(kaynaklar, start=1):
-        tuval = _cerceve(render_ac(kaynak), g, y, bulaniklik, karartma)
+        render = render_ac(kaynak)
+        if yontem == "dogal":
+            if ortak_oran is None:
+                ortak_oran = _oran_sinirla(render.width / render.height, en_az, en_cok)
+            tuval = _dogal(render, g, ortak_oran)
+        else:
+            tuval = _cerceve(render, g, y, bulaniklik, karartma)
         if logo_yolu:
             try:
                 _logo_ekle(tuval, logo_yolu, logo_ayar)

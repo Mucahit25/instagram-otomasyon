@@ -62,7 +62,7 @@ class SahteDepo:
         return f"https://ornek.test/{sha}/{Path(yol).name}"
 
 
-def sahte_aciklama(gorseller, bilgi, onceki, gecmis, ayar):
+def sahte_aciklama(gorseller, bilgi, onceki, gecmis, ayar, zaman=None):
     n = len(onceki) + 1
     return {"aciklama": f"Açıklama {n}", "etiketler": ["#a", "#b", "#c", "#d", "#e"],
             "metin": f"Açıklama {n}\n\n#a #b #c #d #e"}
