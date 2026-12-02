@@ -26,7 +26,8 @@ paylasim:
   min_sure_saat: 3
   carousel_max: 10
   siralama: en_eski_once
-  onay_modu: true          # true: Buffer'da taslak açılır, sen planlarsın. false: doğrudan planlanır.
+  # 2026-12-02 kullanıcı: "Kaldır. Yönetim, yazılar Hormozi'nin sistemi olsun" (LinkedIn gibi onaysız).
+  onay_modu: false         # true: Buffer'da taslak açılır, sen planlarsın. false: doğrudan planlanır.
 
 klasorler:                 # instagram-otomasyon/ klasörüne göre yollar
   renderlar: renderlar
