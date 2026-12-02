@@ -167,8 +167,8 @@
           "hash": "027e25033c68dd6770809c2bea09e8787c303b046090378f0e3c71a205165159"
         }
       ],
-      "durum": "gonderiliyor",
-      "buffer_post_id": null,
+      "durum": "taslak",
+      "buffer_post_id": "6b10055cd81ea3f70eb87ce0",
       "planlanan": "2026-12-07T19:43:00+03:00",
       "olusturma": "2026-12-02T11:46:56.658765+00:00",
       "aciklama": "Köşe standda logoyu tek cepheye koymak, koridorun yarısını kaçırmaktır.\n\nKöşe iki koridordan görülür. Logo tek yüzdeyse diğer koridordan gelen onu okuyamaz.\n\nBurada logoyu iki cepheye de koyduk. İkisi de aynı yükseklikte ve ışıklı.\n\nKöşe standınızda her açık cepheye bir logo yerleştirin.",
