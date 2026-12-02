@@ -135,6 +135,11 @@ Renderı baştan sona tarif etme. Kısa olan kazanır.
 BUGÜNÜN TÜRÜ: {t['ad']}
 {t['tarif']}
 
+ANİMASYON (her metinde zorunlu, kullanıcı isteği 2026-12-02): tek kısa cümleyle, stand tasarımıyla
+birlikte 3D animasyon videosunu da hazırladığımızı söyle (örneğin firmanın fuardan önce paylaşabileceği
+tanıtım videosu). Hizmet olarak söyle; bu render için animasyon yapıldığını iddia etme. Metnin akışına
+otursun, her seferinde farklı cümle kur.
+
 Biçim (zorunlu):
 - İlk satır kanca: tek cümle, en fazla {ayar.get('ilk_satir_max', 80)} karakter. Okuyanın derdi ya da
   keskin bir tespit. "Bu projede", "Bu tasarımda", "Yeni projemiz" ile başlama.
@@ -192,6 +197,8 @@ def kural_hatalari(aciklama: str, ayar: dict) -> list[str]:
         hatalar.append("Açıklama boş.")
     if len(aciklama) > int(ayar["max_karakter"]):
         hatalar.append(f"Açıklama {len(aciklama)} karakter, sınır {ayar['max_karakter']}. Kısalt.")
+    if aciklama.strip() and "animasyon" not in tr_kucuk(aciklama):
+        hatalar.append("3D animasyon videosu da hazırladığımızı söyleyen kısa bir cümle yok, ekle.")
     ilk = aciklama.strip().split("\n", 1)[0].strip()
     ilk_max = int(ayar.get("ilk_satir_max", 0) or 0)
     if ilk_max and len(ilk) > ilk_max:
