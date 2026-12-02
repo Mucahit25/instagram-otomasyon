@@ -98,8 +98,9 @@ TURLER = {
             "stand hala belirsiz; standı görmeden karar vermek zor). Sonra teklif tek cümlede: fuar adını,\n"
             "tarihini ve stand ölçüsünü yazın, standınızın 3D tasarımını 2-3 gün içinde\n"
             "hazırlayalım, 3 revize dahil. İstersen standı tanıtan 3D animasyon videosunu da an.\n"
-            "Render 'bunun gibi' kanıtıdır. Son satır kolay bir çağrı: DM'den yazmaya ya da yoruma\n"
-            "'stand' yazmaya davet. DM yalnız bu son satırda geçer, teklif cümlesinde yazılmaz.\n"
+            "Render 'bunun gibi' kanıtıdır. Son satır kolay bir çağrı: yalnız DM'den yazmaya davet\n"
+            "(DM'lere asistan anında cevap veriyor; yoruma yazmaya davet etme, yorumlara anında\n"
+            "bakan yok). DM yalnız bu son satırda geçer, teklif cümlesinde yazılmaz.\n"
             "Her hafta farklı cümle kur, önceki tekliflerin cümlelerini kopyalama."),
     },
 }
