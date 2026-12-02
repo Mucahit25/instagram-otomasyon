@@ -15,6 +15,15 @@
 
 Ayrıntılı kurallar: `instagram-otomasyon/renderlar/NASIL-KULLANILIR.txt`.
 
+## Görsel ve metin düzeni (2026-12-02)
+
+- Görsel: render kendi oranıyla, **yatay ve bulanıksız** gider (eski 4:5 bulanık çerçeve kullanıcı
+  tarafından "çirkin" bulundu). Logo sağ altta.
+- Metin: LinkedIn'deki Hormozi düzeni. Pazartesi ders, Çarşamba tek tasarım kararı, Cuma teklif.
+  150-400 karakter, ilk satır en fazla 80 karakter, emoji yok, sabit çağrı yok (çağrı yalnız Cuma).
+- Aynı render iki kez paylaşılmaz: stoğa render eklemeden önce Instagram geçmişiyle karşılaştır
+  (2 Aralık'ta LinkedIn stoğundaki 6 render daha önce paylaşılmış çıktı, stoğa alınmadı).
+
 ## Onay modu
 
 İlk haftalarda sistem gönderiyi Buffer'da **taslak** olarak açar ve sana önizleme maili atar. Sen Buffer'da taslağa bakıp önerilen saate planlarsın.
