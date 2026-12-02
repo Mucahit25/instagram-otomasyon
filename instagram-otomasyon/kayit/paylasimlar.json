@@ -131,6 +131,31 @@
       ],
       "metin": "Kalabalık koridorda göz nereye bakacağını arar.\n\nÜst cephedeki iki kırmızı çapraz çizgiyi aşağıda ortada buluşturduk.\n\nBakış doğrudan ekrana ve girişe iniyor.\n\nZiyaretçi yaklaşmadan nereden gireceğini anlıyor. Firma da ilk saniyeyi şansa bırakmıyor.\n\n#fuarstandı #standtasarımı #ikikatlıstand #fuarstandıtasarımı #fuartasarımı",
       "hazir": "hazir/ca130b02ed20db40"
+    },
+    {
+      "proje_id": "7ccd4ce83c448072",
+      "ad": "Aksan_Kozmetik_r1_fuar_saten.jpg",
+      "tur": "tekli",
+      "gorseller": [
+        {
+          "ad": "Aksan_Kozmetik_r1_fuar_saten.jpg",
+          "hash": "99a4cf6061281a2f953ae85e5c177abb28733cf7ea64126962b1cdec560d7ec1"
+        }
+      ],
+      "durum": "gonderiliyor",
+      "buffer_post_id": null,
+      "planlanan": "2026-12-04T10:39:00+03:00",
+      "olusturma": "2026-12-02T11:46:56.658765+00:00",
+      "aciklama": "Fuar yaklaşıyor, stand hala belirsiz mi?\n\nStandı görmeden karar vermek zor.\n\nFuar adını, tarihini ve stand ölçüsünü DM'den yazın, standınızın 3D tasarımını 2-3 gün içinde hazırlayalım, 3 revize dahil.\n\nİsterseniz standı tanıtan 3D animasyon videosunu da yapalım.\n\nKarar vermeden önce standınızı bunun gibi görürsünüz.\n\nYa da yoruma \"stand\" yazın.",
+      "etiketler": [
+        "#fuarstandı",
+        "#standtasarımı",
+        "#fuarhazırlığı",
+        "#3dstandtasarımı",
+        "#exhibitionstand"
+      ],
+      "metin": "Fuar yaklaşıyor, stand hala belirsiz mi?\n\nStandı görmeden karar vermek zor.\n\nFuar adını, tarihini ve stand ölçüsünü DM'den yazın, standınızın 3D tasarımını 2-3 gün içinde hazırlayalım, 3 revize dahil.\n\nİsterseniz standı tanıtan 3D animasyon videosunu da yapalım.\n\nKarar vermeden önce standınızı bunun gibi görürsünüz.\n\nYa da yoruma \"stand\" yazın.\n\n#fuarstandı #standtasarımı #fuarhazırlığı #3dstandtasarımı #exhibitionstand",
+      "hazir": "hazir/7ccd4ce83c448072"
     }
   ],
   "gonderilen_uyarilar": []
