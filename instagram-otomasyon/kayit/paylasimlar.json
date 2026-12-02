@@ -156,6 +156,31 @@
       ],
       "metin": "Fuar yaklaşıyor, stand hala belirsiz mi?\n\nStandı görmeden karar vermek zor.\n\nFuar adını, tarihini ve stand ölçüsünü DM'den yazın, standınızın 3D tasarımını 2-3 gün içinde hazırlayalım, 3 revize dahil.\n\nİsterseniz standı tanıtan 3D animasyon videosunu da yapalım.\n\nKarar vermeden önce standınızı bunun gibi görürsünüz.\n\nYa da yoruma \"stand\" yazın.\n\n#fuarstandı #standtasarımı #fuarhazırlığı #3dstandtasarımı #exhibitionstand",
       "hazir": "hazir/7ccd4ce83c448072"
+    },
+    {
+      "proje_id": "1b06e02828876871",
+      "ad": "Alhuda_r_03_fuar_v2.jpg",
+      "tur": "tekli",
+      "gorseller": [
+        {
+          "ad": "Alhuda_r_03_fuar_v2.jpg",
+          "hash": "027e25033c68dd6770809c2bea09e8787c303b046090378f0e3c71a205165159"
+        }
+      ],
+      "durum": "gonderiliyor",
+      "buffer_post_id": null,
+      "planlanan": "2026-12-07T19:43:00+03:00",
+      "olusturma": "2026-12-02T11:46:56.658765+00:00",
+      "aciklama": "Köşe standda logoyu tek cepheye koymak, koridorun yarısını kaçırmaktır.\n\nKöşe iki koridordan görülür. Logo tek yüzdeyse diğer koridordan gelen onu okuyamaz.\n\nBurada logoyu iki cepheye de koyduk. İkisi de aynı yükseklikte ve ışıklı.\n\nKöşe standınızda her açık cepheye bir logo yerleştirin.",
+      "etiketler": [
+        "#fuarstandı",
+        "#standtasarımı",
+        "#köşestand",
+        "#standdesign",
+        "#fuartasarımı"
+      ],
+      "metin": "Köşe standda logoyu tek cepheye koymak, koridorun yarısını kaçırmaktır.\n\nKöşe iki koridordan görülür. Logo tek yüzdeyse diğer koridordan gelen onu okuyamaz.\n\nBurada logoyu iki cepheye de koyduk. İkisi de aynı yükseklikte ve ışıklı.\n\nKöşe standınızda her açık cepheye bir logo yerleştirin.\n\n#fuarstandı #standtasarımı #köşestand #standdesign #fuartasarımı",
+      "hazir": "hazir/1b06e02828876871"
     }
   ],
   "gonderilen_uyarilar": []
