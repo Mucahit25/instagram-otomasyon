@@ -169,7 +169,7 @@
           "hash": "027e25033c68dd6770809c2bea09e8787c303b046090378f0e3c71a205165159"
         }
       ],
-      "durum": "planlandi",
+      "durum": "paylasildi",
       "buffer_post_id": "6b10142893c76912d4a42568",
       "planlanan": "2026-12-07T16:43:00+00:00",
       "olusturma": "2026-12-02T11:46:56.658765+00:00",
@@ -182,7 +182,8 @@
         "#fuartasarımı"
       ],
       "metin": "Köşe standda logoyu tek cepheye koymak, koridorun yarısını kaçırmaktır.\n\nKöşe iki koridordan görülür. Logo tek yüzdeyse diğer koridordan gelen onu okuyamaz.\n\nBurada logoyu iki cepheye de koyduk. İkisi de aynı yükseklikte ve ışıklı.\n\nLogoların her açıdan nasıl göründüğünü 3D animasyon videosuyla da gösteriyoruz.\n\nKöşe standınızda her açık cepheye bir logo yerleştirin.\n\n#fuarstandı #standtasarımı #köşestand #standdesign #fuartasarımı",
-      "hazir": "hazir/1b06e02828876871"
+      "hazir": "hazir/1b06e02828876871",
+      "paylasilma": "2026-12-07T16:43:00+00:00"
     },
     {
       "proje_id": "f8822a4eb2f6811c",
@@ -233,6 +234,31 @@
       ],
       "metin": "Fuar tarihi yaklaşıyor, standın görüntüsü hala belirsiz mi?\n\nGörmediğiniz bir standa karar vermek zor.\n\nFuarın adını, tarihini ve stand ölçünüzü iletin, 3D tasarımı 2-3 gün içinde hazırlayalım. 3 revize dahil.\n\nİsterseniz standı gezdiren bir 3D animasyon videosu da hazırlarız, duyurunuzda paylaşırsınız.\n\nKarar vermeden önce standınızı böyle görürsünüz.\n\nBaşlamak için DM'den yazmanız yeterli.\n\n#fuarstandı #standtasarımı #köşestand #fuartasarımı #standdesign",
       "hazir": "hazir/99d39bb738b07634"
+    },
+    {
+      "proje_id": "04728be32aea911b",
+      "ad": "BFF_Kozmetik_r1_fuar_temiz.jpg",
+      "tur": "tekli",
+      "gorseller": [
+        {
+          "ad": "BFF_Kozmetik_r1_fuar_temiz.jpg",
+          "hash": "bfd9f883ba44e122c66c40d2d2213e5dfa4a462f7e68c45a2c51fdf96b779511"
+        }
+      ],
+      "durum": "gonderiliyor",
+      "buffer_post_id": null,
+      "planlanan": "2026-12-14T19:28:00+03:00",
+      "olusturma": "2026-12-08T07:31:54.264160+00:00",
+      "aciklama": "Boş görünen iç alan, koridordan geçeni çekmez.\n\nGirişin arkasındaki rafları içeriden ışıkla aydınlattık. Koridordan bakan kişi önce o sıcak ışığı görüyor.\n\nZiyaretçi, standın önüne gelmeden içeride bir şey olduğunu anlıyor.\n\nTasarımla birlikte, fuardan önce paylaşabileceğiniz bir 3D animasyon videosu da hazırlayabiliyoruz.\n\nGirişin karşısındaki duvarı karanlık bırakmayın, ışığı oraya verin.",
+      "etiketler": [
+        "#fuarstandı",
+        "#standtasarımı",
+        "#fuarhazırlığı",
+        "#3dstandtasarımı",
+        "#exhibitionstand"
+      ],
+      "metin": "Boş görünen iç alan, koridordan geçeni çekmez.\n\nGirişin arkasındaki rafları içeriden ışıkla aydınlattık. Koridordan bakan kişi önce o sıcak ışığı görüyor.\n\nZiyaretçi, standın önüne gelmeden içeride bir şey olduğunu anlıyor.\n\nTasarımla birlikte, fuardan önce paylaşabileceğiniz bir 3D animasyon videosu da hazırlayabiliyoruz.\n\nGirişin karşısındaki duvarı karanlık bırakmayın, ışığı oraya verin.\n\n#fuarstandı #standtasarımı #fuarhazırlığı #3dstandtasarımı #exhibitionstand",
+      "hazir": "hazir/04728be32aea911b"
     }
   ],
   "gonderilen_uyarilar": []
