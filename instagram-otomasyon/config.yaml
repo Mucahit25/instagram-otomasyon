@@ -3,7 +3,8 @@
 # Gizli anahtarlar (API key, şifre) ASLA buraya yazılmaz.
 
 # Sistemi tamamen durdurmak için false yap. Hiçbir şey planlanmaz, kayıt korunur.
-aktif: true
+# 2026-12-11 kullanici: "Instagram otomasyonu artik render paylasmasin". Render paylasimi kapali.
+aktif: false
 
 hesap:
   instagram_kullanici: concorddesign.tr   # eski adı: fuar.stand.ve.mimari.tasarim (2026-11-22'de değişti)
